@@ -1,0 +1,15 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "cleanUrls": false,
+  "trailingSlash": false,
+  "redirects": [
+    { "source": "/about-us.html", "destination": "/about.html", "permanent": true },
+    { "source": "/our-services.html", "destination": "/programs.html", "permanent": true },
+    { "source": "/contact-us.html", "destination": "/contact.html", "permanent": true },
+    { "source": "/2.php", "destination": "/apply.html", "permanent": true },
+    { "source": "/counties", "destination": "/counties.html", "permanent": false },
+    { "source": "/programs", "destination": "/programs.html", "permanent": false },
+    { "source": "/testimonials", "destination": "/testimonials.html", "permanent": false },
+    { "source": "/apply", "destination": "/apply.html", "permanent": false }
+  ]
+}

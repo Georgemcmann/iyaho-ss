@@ -1,0 +1,235 @@
+/* ==========================================================================
+   IYAHO NJ — animations.css
+   The Iyaho Growing Circle preloader, scroll reveals, hero entrances,
+   scroll indicator, reduced-motion safety
+   ========================================================================== */
+
+/* ---------- The Iyaho Growing Circle (preloader) ---------- */
+.preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  background: var(--cream);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 520ms var(--ease-out), visibility 520ms var(--ease-out);
+}
+.preloader.is-done { opacity: 0; visibility: hidden; pointer-events: none; }
+.preloader[hidden] { display: none; }
+
+.preloader-inner { text-align: center; }
+
+.preloader-rings {
+  position: relative;
+  width: 148px;
+  height: 148px;
+  margin: 0 auto 1.6rem;
+}
+
+.preloader-rings .ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2.5px solid var(--green);
+  opacity: 0;
+  animation: circle-grow 2.4s var(--ease-soft) infinite;
+}
+.preloader-rings .ring:nth-child(1) { border-color: var(--forest); animation-delay: 0s; }
+.preloader-rings .ring:nth-child(2) { border-color: var(--green); animation-delay: 0.45s; }
+.preloader-rings .ring:nth-child(3) { border-color: rgba(140, 184, 43, 0.55); animation-delay: 0.9s; }
+
+@keyframes circle-grow {
+  0%   { transform: scale(0.42); opacity: 0; }
+  28%  { opacity: 0.85; }
+  70%  { transform: scale(1); opacity: 0.28; }
+  100% { transform: scale(1.06); opacity: 0; }
+}
+
+.preloader-emblem {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 74px;
+  height: 74px;
+  animation: emblem-breathe 2.6s ease-in-out infinite;
+}
+@keyframes emblem-breathe {
+  0%, 100% { transform: scale(0.96); }
+  50%      { transform: scale(1.04); }
+}
+
+.preloader-dots {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+}
+.preloader-dots span {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--forest);
+  animation: dot-pulse 1.15s ease-in-out infinite;
+}
+.preloader-dots span:nth-child(2) { animation-delay: 0.15s; background: var(--green); }
+.preloader-dots span:nth-child(3) { animation-delay: 0.3s; background: var(--brand-orange); }
+@keyframes dot-pulse {
+  0%, 100% { transform: scale(0.72); opacity: 0.45; }
+  45%      { transform: scale(1.12); opacity: 1; }
+}
+
+.preloader-tagline {
+  margin-top: 1.3rem;
+  font-family: var(--font-head);
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--ink-soft);
+  letter-spacing: 0.02em;
+}
+
+/* No-JS visitors never see the preloader */
+html.no-js .preloader { display: none; }
+
+/* ---------- Scroll reveals ---------- */
+.js .reveal {
+  opacity: 0;
+  transform: translateY(26px);
+  transition: opacity 700ms var(--ease-out), transform 700ms var(--ease-out);
+  will-change: opacity, transform;
+}
+.js .reveal.is-revealed { opacity: 1; transform: none; }
+
+.js .reveal-scale { transform: translateY(26px) scale(0.975); }
+
+/* Stagger support: [data-stagger] parent delays children */
+.js [data-stagger] > * {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 640ms var(--ease-out), transform 640ms var(--ease-out);
+}
+.js [data-stagger].is-revealed > * { opacity: 1; transform: none; }
+.js [data-stagger].is-revealed > *:nth-child(1) { transition-delay: 40ms; }
+.js [data-stagger].is-revealed > *:nth-child(2) { transition-delay: 130ms; }
+.js [data-stagger].is-revealed > *:nth-child(3) { transition-delay: 220ms; }
+.js [data-stagger].is-revealed > *:nth-child(4) { transition-delay: 310ms; }
+.js [data-stagger].is-revealed > *:nth-child(5) { transition-delay: 400ms; }
+.js [data-stagger].is-revealed > *:nth-child(6) { transition-delay: 490ms; }
+.js [data-stagger].is-revealed > *:nth-child(7) { transition-delay: 580ms; }
+.js [data-stagger].is-revealed > *:nth-child(8) { transition-delay: 670ms; }
+/* Children keep their own reveal class out of the way */
+.js [data-stagger] > .reveal { opacity: 0; }
+
+/* ---------- Hero entrance ---------- */
+.js .hero-anim {
+  opacity: 0;
+  transform: translateY(24px);
+  animation: hero-rise 800ms var(--ease-out) forwards;
+}
+.js .hero-anim-2 { animation-delay: 120ms; }
+.js .hero-anim-3 { animation-delay: 240ms; }
+.js .hero-anim-4 { animation-delay: 360ms; }
+.js .hero-anim-5 { animation-delay: 480ms; }
+
+@keyframes hero-rise {
+  to { opacity: 1; transform: none; }
+}
+
+.js .hero-art-anim {
+  opacity: 0;
+  animation: hero-art 900ms var(--ease-out) 260ms forwards;
+}
+@keyframes hero-art {
+  from { opacity: 0; transform: scale(1.045); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+/* Word-by-word headline */
+.js .word-rise { display: inline-block; opacity: 0; transform: translateY(0.6em) rotate(1.5deg); animation: word-anim 640ms var(--ease-out) forwards; }
+@keyframes word-anim { to { opacity: 1; transform: none; } }
+
+/* ---------- Scroll indicator ---------- */
+.scroll-hint {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: var(--fs-tiny);
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+.scroll-hint .mouse {
+  width: 24px; height: 38px;
+  border: 2px solid var(--ink-faint);
+  border-radius: 14px;
+  position: relative;
+}
+.scroll-hint .mouse::after {
+  content: "";
+  position: absolute;
+  left: 50%; top: 7px;
+  width: 4px; height: 7px;
+  border-radius: 3px;
+  background: var(--green);
+  transform: translateX(-50%);
+  animation: wheel 1.7s ease-in-out infinite;
+}
+@keyframes wheel {
+  0%, 100% { transform: translate(-50%, 0); opacity: 1; }
+  55%      { transform: translate(-50%, 9px); opacity: 0.15; }
+}
+
+/* ---------- Gentle decorative drift (hero blobs) ---------- */
+.hero-blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(2px);
+  pointer-events: none;
+}
+.hero-blob--1 { width: 30rem; height: 30rem; background: radial-gradient(circle at 32% 30%, rgba(220, 233, 223, 0.95), rgba(220, 233, 223, 0) 70%); animation: drift 14s ease-in-out infinite alternate; }
+.hero-blob--2 { width: 22rem; height: 22rem; background: radial-gradient(circle at 60% 40%, rgba(71, 123, 104, 0.16), rgba(71, 123, 104, 0) 68%); animation: drift 17s ease-in-out infinite alternate-reverse; }
+@keyframes drift {
+  from { transform: translate3d(0, 0, 0) scale(1); }
+  to   { transform: translate3d(2.4rem, -1.8rem, 0) scale(1.06); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .preloader { display: none !important; }
+  .js .hero-anim, .js .word-rise, .js .hero-art-anim,
+  .js .reveal, .js [data-stagger] > * {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+    transition: none !important;
+  }
+  .hero-blob { animation: none !important; }
+  .strip { animation: none !important; }
+}
+
+/* JS-off: everything visible */
+html.no-js .reveal,
+html.no-js [data-stagger] > * { opacity: 1; transform: none; }
+html.no-js .preloader-dots,
+html.no-js .scroll-hint { display: none; }
+
+/* Print: force every scroll-revealed element visible (otherwise whole
+   sections print as blank because their opacity is still 0) and hide
+   screen-only chrome */
+@media print {
+  .preloader,
+  .scroll-progress,
+  .to-top,
+  .scroll-hint-row,
+  .nav-toggle { display: none !important; }
+
+  .js .reveal,
+  .js [data-stagger] > *,
+  .js .hero-anim,
+  .js .hero-art-anim,
+  .js .word-rise {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+    transition: none !important;
+  }
+}

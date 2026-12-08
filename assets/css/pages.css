@@ -1,0 +1,158 @@
+/* ==========================================================================
+   IYAHO NJ — pages.css
+   Homepage hero and page-specific treatments
+   ========================================================================== */
+
+/* ---------- Homepage hero ---------- */
+.home-hero {
+  position: relative;
+  background:
+    radial-gradient(56rem 34rem at 108% -22%, var(--sage) 0%, transparent 60%),
+    linear-gradient(180deg, var(--cream-warm) 0%, var(--cream) 100%);
+  padding: clamp(3rem, 2.2rem + 4vw, 6rem) 0 clamp(3.4rem, 2.6rem + 4vw, 6.5rem);
+  overflow: hidden;
+}
+
+.home-hero .split { align-items: center; }
+
+.hero-copy .eyebrow { margin-bottom: 1.15rem; }
+.hero-copy h1 { max-width: 13ch; margin-bottom: 1.1rem; }
+.hero-copy .lead { margin-bottom: 2.1rem; max-width: 52ch; }
+
+.hero-cta .btn-row { gap: 0.85rem; }
+
+.hero-trust {
+  margin-top: 2.4rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+.hero-art { position: relative; }
+
+.hero-art .image-frame { aspect-ratio: 10 / 9.4; }
+
+.scroll-hint-row {
+  margin-top: clamp(2.4rem, 2rem + 2vw, 4rem);
+  display: flex;
+  justify-content: center;
+}
+
+/* The mouse-scroll hint assumes a scroll wheel — meaningless on touch */
+@media (max-width: 819px) {
+  .scroll-hint-row { display: none; }
+}
+
+/* ---------- Intro statement ---------- */
+.intro-statement {
+  font-family: var(--font-head);
+  font-size: clamp(1.35rem, 1.15rem + 1.3vw, 2rem);
+  line-height: 1.42;
+  font-weight: 700;
+  color: var(--forest);
+  max-width: 30ch;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+.intro-figure { position: relative; }
+.intro-figure .image-frame { aspect-ratio: 10 / 8.6; }
+
+/* ---------- Program overview section ---------- */
+.programs-grid { align-items: stretch; }
+
+/* 7 program cards + 1 CTA card in a 3-column grid would leave an
+   orphan empty cell — the closing CTA spans the last two columns. */
+@media (min-width: 820px) {
+  .programs-grid .card:last-child { grid-column: span 2; }
+}
+
+/* Dark "Not sure where to start?" card inside the programs grid.
+   Overrides .service-card p { flex-grow: 1 } so the content block
+   stays centred instead of leaving dead space above the buttons. */
+.cta-card {
+  background: var(--forest);
+  border-color: var(--forest);
+  justify-content: center;
+}
+.cta-card h3 { flex-grow: 0; }
+.cta-card p {
+  flex-grow: 0;
+  color: var(--text-on-dark-soft);
+}
+.cta-card .btn-row { margin-top: 1.1rem; }
+
+/* ---------- Dark band with values ---------- */
+.dark-band {
+  background:
+    radial-gradient(44rem 26rem at 106% -16%, rgba(71, 123, 104, 0.5) 0%, transparent 58%),
+    radial-gradient(38rem 24rem at -10% 118%, rgba(71, 123, 104, 0.42) 0%, transparent 56%),
+    var(--forest);
+}
+
+/* ---------- Featured testimonial band ---------- */
+.quote-band { position: relative; }
+
+/* ---------- Counties preview ---------- */
+.counties-preview { position: relative; }
+.counties-preview .strip-outer {
+  margin-top: 2.2rem;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+  padding-block: 0.5rem;
+}
+
+/* ---------- Programs page hero card meta ---------- */
+.page-hero--compact { padding-bottom: clamp(2.4rem, 2rem + 2vw, 3.6rem); }
+
+/* ---------- 404 ---------- */
+.error-hero {
+  min-height: 72vh;
+  display: flex;
+  align-items: center;
+  text-align: center;
+}
+.error-code {
+  font-family: var(--font-head);
+  font-size: clamp(5.5rem, 4rem + 8vw, 9.5rem);
+  font-weight: 800;
+  line-height: 1;
+  color: transparent;
+  background: var(--brand-stripe);
+  -webkit-background-clip: text;
+  background-clip: text;
+  letter-spacing: -0.03em;
+  margin-bottom: 0.6rem;
+}
+
+/* ---------- Apply page ---------- */
+.path-cards .card { padding: 1.7rem; height: 100%; }
+.path-cards .icon-chip { margin-bottom: 1.1rem; }
+.path-cards h3 { font-size: 1.14rem; margin-bottom: 0.4rem; }
+.path-cards p { font-size: var(--fs-small); color: var(--ink-soft); }
+
+/* ---------- Gallery page ---------- */
+.gallery-note { max-width: 74ch; }
+
+/* ---------- Careers ---------- */
+.role-list li {
+  padding: 1.2rem 1.4rem;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 1rem;
+}
+.role-list li strong { font-family: var(--font-head); color: var(--forest); }
+.role-list li .badge { margin-left: auto; }
+
+/* ---------- Utility: ratio frames for inline art ---------- */
+.art-soft {
+  border-radius: var(--radius-md);
+  background:
+    radial-gradient(30rem 20rem at 90% -10%, var(--sage) 0%, transparent 60%),
+    var(--sage-soft);
+  border: 1px solid rgba(71, 123, 104, 0.18);
+}

@@ -1,0 +1,25 @@
+# Apache redirects — place in the site root if hosting on Apache.
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # Legacy page redirects (old NJ site paths)
+  Redirect 301 /about-us.html     /about.html
+  Redirect 301 /our-services.html /programs.html
+  Redirect 301 /contact-us.html   /contact.html
+  Redirect 301 /2.php             /apply.html
+
+  # Friendly paths (optional)
+  RewriteRule ^counties/?$    counties.html    [L,R=302]
+  RewriteRule ^programs/?$    programs.html    [L,R=302]
+  RewriteRule ^testimonials/?$ testimonials.html [L,R=302]
+  RewriteRule ^apply/?$       apply.html       [L,R=302]
+
+  # Custom 404 page
+  ErrorDocument 404 /404.html
+
+  # Basic performance/security headers
+  <IfModule mod_headers.c>
+    Header set X-Content-Type-Options "nosniff"
+    Header set Referrer-Policy "strict-origin-when-cross-origin"
+  </IfModule>
+</IfModule>

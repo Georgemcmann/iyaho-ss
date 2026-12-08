@@ -1,0 +1,9 @@
+# Netlify redirects — deploy alongside the site files.
+/about-us.html      /about.html      301
+/our-services.html  /programs.html   301
+/contact-us.html    /contact.html    301
+/2.php              /apply.html      301
+/counties           /counties.html   302
+/programs           /programs.html   302
+/testimonials       /testimonials.html 302
+/apply              /apply.html      302
